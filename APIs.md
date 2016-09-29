@@ -1,12 +1,23 @@
+# Secret key
+
+We will give you a secret key, don't share to third party. For example: **fe495c95d578b6**. You will set this key to the request's header named **secret_key**, or just pass it to url parameter.
+
 # Single request
+
+## Json
+
+### Path
+```
+http://tokenize.datanee.com/json/?single=1&request_id=free_to_set&secret_key=fe495c95d578b6&content=t%C3%B4i%20y%C3%AAu%20h%C3%A0%20n%E1%BB%99i
+```
+
+**single=1** is required, **content** param is required too. **request_id** is optional.
+
+You won't need to pass the secret key to url parameter if **secret_key** request's header was set as the provided key.
 
 # Batch request
 
 ## Json
-
-### Secret key
-
-We will give you a secret key, don't share to third party. For example: **fe495c95d578b6**. You will set this key to the request's header named **secret_key**, or just pass it to url parameter.
 
 ### Request path
 
@@ -27,9 +38,9 @@ Pass the request body as json object like example
 }
 ```
 
-### Response
+# Response
 
-Response body is also json object
+Response body is also json object. Segmented content is in lines as input. Each line's sentence was separated by " . " sequence.
 ```
 {
   "request_id": "free_to_set",
